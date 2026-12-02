@@ -121,7 +121,7 @@ var providersList = cli.Command{
 
 var providersDelete = cli.Command{
 	Name:    "delete",
-	Usage:   "Deletes a provider configuration, which fails while routing strategies or\ntemplates still reference it. Update those references first.",
+	Usage:   "Deletes a provider configuration. A template that uses the provider directly\nblocks the delete with a 409. Routing strategies that name the provider block it\nonly in a production environment. In any other environment the delete goes ahead\nand updates those strategies: the provider is removed from each one, and a\nstrategy left with no providers is unlinked from every template that uses it and\nthen archived. To keep a strategy, change it before deleting the provider.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
