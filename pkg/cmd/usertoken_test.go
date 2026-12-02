@@ -102,6 +102,54 @@ func TestUsersTokensAddMultiple(t *testing.T) {
 			"--api-key", "string",
 			"users:tokens", "add-multiple",
 			"--user-id", "user_id",
+			"--token", "{token: token, provider_key: firebase-fcm, device: {ad_id: ad_id, app_id: app_id, device_id: device_id, manufacturer: manufacturer, model: model, platform: platform}, expiry_date: string, properties: {}, tracking: {ip: ip, lat: lat, long: long, os_version: os_version}}",
+		)
+	})
+
+	t.Run("inner flags", func(t *testing.T) {
+		// Check that inner flags have been set up correctly
+		requestflag.CheckInnerFlags(usersTokensAddMultiple)
+
+		// Alternative argument passing style using inner flags
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"users:tokens", "add-multiple",
+			"--user-id", "user_id",
+			"--token.token", "token",
+			"--token.provider-key", "firebase-fcm",
+			"--token.device", "{ad_id: ad_id, app_id: app_id, device_id: device_id, manufacturer: manufacturer, model: model, platform: platform}",
+			"--token.expiry-date", "string",
+			"--token.properties", "{}",
+			"--token.tracking", "{ip: ip, lat: lat, long: long, os_version: os_version}",
+		)
+	})
+
+	t.Run("piping data", func(t *testing.T) {
+		// Test piping YAML data over stdin
+		pipeData := []byte("" +
+			"tokens:\n" +
+			"  - token: token\n" +
+			"    provider_key: firebase-fcm\n" +
+			"    device:\n" +
+			"      ad_id: ad_id\n" +
+			"      app_id: app_id\n" +
+			"      device_id: device_id\n" +
+			"      manufacturer: manufacturer\n" +
+			"      model: model\n" +
+			"      platform: platform\n" +
+			"    expiry_date: string\n" +
+			"    properties: {}\n" +
+			"    tracking:\n" +
+			"      ip: ip\n" +
+			"      lat: lat\n" +
+			"      long: long\n" +
+			"      os_version: os_version\n")
+		mocktest.TestRunMockTestWithPipeAndFlags(
+			t, pipeData,
+			"--api-key", "string",
+			"users:tokens", "add-multiple",
+			"--user-id", "user_id",
 		)
 	})
 }

@@ -332,8 +332,8 @@ func TestNotificationsPutLocale(t *testing.T) {
 			"notifications", "put-locale",
 			"--id", "id",
 			"--locale-id", "localeId",
-			"--element", "{id: elem_1}",
-			"--element", "{id: elem_2}",
+			"--element", "{id: elem_1, content: 'Hola {{data.name}}.', elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}",
+			"--element", "{id: elem_2, content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: Bienvenido!}",
 			"--state", "DRAFT",
 		)
 	})
@@ -350,7 +350,19 @@ func TestNotificationsPutLocale(t *testing.T) {
 			"--id", "id",
 			"--locale-id", "localeId",
 			"--element.id", "elem_1",
+			"--element.content", "Hola {{data.name}}.",
+			"--element.elements", "[{foo: bar}]",
+			"--element.href", "href",
+			"--element.raw", "{foo: bar}",
+			"--element.src", "src",
+			"--element.title", "title",
 			"--element.id", "elem_2",
+			"--element.content", "content",
+			"--element.elements", "[{foo: bar}]",
+			"--element.href", "href",
+			"--element.raw", "{foo: bar}",
+			"--element.src", "src",
+			"--element.title", "Bienvenido!",
 			"--state", "DRAFT",
 		)
 	})
@@ -360,7 +372,23 @@ func TestNotificationsPutLocale(t *testing.T) {
 		pipeData := []byte("" +
 			"elements:\n" +
 			"  - id: elem_1\n" +
+			"    content: Hola {{data.name}}.\n" +
+			"    elements:\n" +
+			"      - foo: bar\n" +
+			"    href: href\n" +
+			"    raw:\n" +
+			"      foo: bar\n" +
+			"    src: src\n" +
+			"    title: title\n" +
 			"  - id: elem_2\n" +
+			"    content: content\n" +
+			"    elements:\n" +
+			"      - foo: bar\n" +
+			"    href: href\n" +
+			"    raw:\n" +
+			"      foo: bar\n" +
+			"    src: src\n" +
+			"    title: Bienvenido!\n" +
 			"state: DRAFT\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,

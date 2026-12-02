@@ -50,7 +50,7 @@ var bulkAddUsers = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "user.recipient",
-			Usage:      "User ID (legacy field, use profile or to.user_id instead)",
+			Usage:      "The user's ID. With `message.event`, this is who the message goes to. With `message.message`, the message goes to `to`.",
 			InnerField: "recipient",
 		},
 		&requestflag.InnerFlag[map[string]any]{
@@ -62,12 +62,12 @@ var bulkAddUsers = requestflag.WithInnerFlags(cli.Command{
 
 var bulkCreateJob = requestflag.WithInnerFlags(cli.Command{
 	Name:    "create-job",
-	Usage:   "Creates a new bulk job for sending messages to multiple recipients.",
+	Usage:   "Creates a bulk job that sends one message to many users.\n`{\"message\": {\"event\": \"...\"}}` sends the template an event maps to, to each\nuser's `recipient`. To send a send-style message to each user's `to` instead,\nadd `message.message` with a `template` or `content`: the job then ignores\n`message.event`, which is still required. Add users with `POST /bulk/{job_id}`,\nthen start the job with `POST /bulk/{job_id}/run`.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "message",
-			Usage:    "Bulk message definition. Supports two formats:\n- V1 format: Requires `event` field (event ID or notification ID)\n- V2 format: Optionally use `template` (notification ID) or `content` (Elemental content) in addition to `event`\n",
+			Usage:    "The message every user in the job gets. By default the job sends the template that `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style message (a `template` or `content`) to each user's `to`. `event` is still required then, but ignored.",
 			Required: true,
 			BodyPath: "message",
 		},
@@ -78,7 +78,7 @@ var bulkCreateJob = requestflag.WithInnerFlags(cli.Command{
 	"message": {
 		&requestflag.InnerFlag[string]{
 			Name:       "message.event",
-			Usage:      "Event ID or Notification ID (required). Can be either a \nNotification ID (e.g., \"FRH3QXM9E34W4RKP7MRC8NZ1T8V8\") or a custom Event ID \n(e.g., \"welcome-email\") mapped to a notification.\n",
+			Usage:      "An event ID mapped to a template (for example `welcome-email`), or a template ID. Ignored when `message` is set.",
 			InnerField: "event",
 		},
 		&requestflag.InnerFlag[*string]{
@@ -87,7 +87,7 @@ var bulkCreateJob = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "message.content",
-			Usage:      "Elemental content (optional, for V2 format). When provided, this will be used \ninstead of the notification associated with the `event` field.\n",
+			Usage:      "Ignored. To send Elemental content, put it in `message.content` instead of setting `event`.",
 			InnerField: "content",
 		},
 		&requestflag.InnerFlag[map[string]any]{
@@ -99,12 +99,17 @@ var bulkCreateJob = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "locale",
 		},
 		&requestflag.InnerFlag[map[string]any]{
+			Name:       "message.message",
+			Usage:      "A send-style message to send to each user's `to`. When set, the job sends this and ignores `event`.",
+			InnerField: "message",
+		},
+		&requestflag.InnerFlag[map[string]any]{
 			Name:       "message.override",
 			InnerField: "override",
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "message.template",
-			Usage:      "Notification ID or template ID (optional, for V2 format). When provided, \nthis will be used instead of the notification associated with the `event` field.\n",
+			Usage:      "Ignored. To send a template, put it in `message.template` instead of setting `event`.",
 			InnerField: "template",
 		},
 	},

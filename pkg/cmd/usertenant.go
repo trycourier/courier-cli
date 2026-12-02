@@ -41,7 +41,7 @@ var usersTenantsList = cli.Command{
 
 var usersTenantsAddMultiple = requestflag.WithInnerFlags(cli.Command{
 	Name:    "add-multiple",
-	Usage:   "Adds a user to several tenants in one call, each optionally with a per-tenant\nprofile that overrides their workspace profile.",
+	Usage:   "Replaces all of a user's tenant memberships with the tenants you list, each\noptionally with a per-tenant profile that overrides their workspace profile. The\nuser is removed from every tenant that isn't in the list. To add a user to one\ntenant and keep their other memberships, use\n`PUT /users/{user_id}/tenants/{tenant_id}`.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

@@ -328,6 +328,36 @@ var notificationsPutLocale = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Target element ID.",
 			InnerField: "id",
 		},
+		&requestflag.InnerFlag[string]{
+			Name:       "element.content",
+			Usage:      "Localized text.",
+			InnerField: "content",
+		},
+		&requestflag.InnerFlag[[]map[string]any]{
+			Name:       "element.elements",
+			Usage:      "Localized child elements.",
+			InnerField: "elements",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "element.href",
+			Usage:      "Localized link.",
+			InnerField: "href",
+		},
+		&requestflag.InnerFlag[map[string]any]{
+			Name:       "element.raw",
+			Usage:      "Localized raw channel content.",
+			InnerField: "raw",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "element.src",
+			Usage:      "Localized image source.",
+			InnerField: "src",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "element.title",
+			Usage:      "Localized title, for a meta element.",
+			InnerField: "title",
+		},
 	},
 })
 
