@@ -76,7 +76,7 @@ var messagesList = cli.Command{
 		},
 		&requestflag.Flag[*string]{
 			Name:      "recipient",
-			Usage:     "A unique identifier representing the recipient associated with the requested profile.",
+			Usage:     "The recipient's user id or email address. Matches either.",
 			QueryPath: "recipient",
 		},
 		&requestflag.Flag[[]string]{

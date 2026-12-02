@@ -152,7 +152,7 @@ var bulkRetrieveJob = cli.Command{
 
 var bulkRunJob = cli.Command{
 	Name:    "run-job",
-	Usage:   "Starts processing a bulk job, sending to every user ingested into it. Returns\n204 immediately; the job runs asynchronously, so poll the job to watch its\nstatus and counts.",
+	Usage:   "Starts processing a bulk job, sending to every user ingested into it. Returns\n202 Accepted at once. The job runs asynchronously, so poll the job to watch its\nstatus and counts.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

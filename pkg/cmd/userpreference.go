@@ -16,7 +16,7 @@ import (
 
 var usersPreferencesRetrieve = cli.Command{
 	Name:    "retrieve",
-	Usage:   "Returns a user's preference overrides with paging, one entry per subscription\ntopic they have set a choice for.",
+	Usage:   "Returns every subscription topic for a user, with paging: the user's own choice\nwhere they have set one, and the topic's default otherwise.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

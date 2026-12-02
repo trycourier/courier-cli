@@ -119,6 +119,7 @@ func TestJourneysTemplatesRetrieve(t *testing.T) {
 			"journeys:templates", "retrieve",
 			"--template-id", "x",
 			"--notification-id", "x",
+			"--version", "version",
 		)
 	})
 }
