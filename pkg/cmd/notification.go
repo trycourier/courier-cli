@@ -96,7 +96,7 @@ var notificationsList = cli.Command{
 
 var notificationsArchive = cli.Command{
 	Name:    "archive",
-	Usage:   "Archives a notification template, preventing new sends from referencing it. The\ntemplate stays retrievable for its version history.",
+	Usage:   "Archives a notification template, preventing new sends from referencing it. An\narchived template can't be retrieved afterwards: `GET /notifications/{id}`\nreturns 404.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

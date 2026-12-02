@@ -16,7 +16,7 @@ import (
 
 var journeysCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Creates a journey from a set of nodes, in draft state unless you pass a\npublished state. Send nodes cannot be included until their templates exist.",
+	Usage:   "Creates a journey from a set of nodes, in draft state unless you pass a\npublished state. The top-level `nodes` list needs exactly one trigger node and\nmust end with an exit node (an early exit inside a branch path is fine). Don't\nsend node ids: the server generates them, and a request that includes one is\nrejected. Send nodes can't be included until their templates exist, so create\nthe journey, add its templates, then replace the journey with the send nodes.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

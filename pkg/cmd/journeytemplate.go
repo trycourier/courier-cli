@@ -80,7 +80,7 @@ var journeysTemplatesCreate = requestflag.WithInnerFlags(cli.Command{
 
 var journeysTemplatesRetrieve = cli.Command{
 	Name:    "retrieve",
-	Usage:   "Returns a journey's own notification template with its name, brand, subscription\ntopic, and content. Defaults to the published version.",
+	Usage:   "Returns a journey's own notification template with its name, brand, subscription\ntopic, and content. Defaults to the published version. Pass `version: draft` for\na template that was never published.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -92,6 +92,11 @@ var journeysTemplatesRetrieve = cli.Command{
 			Name:      "notification-id",
 			Required:  true,
 			PathParam: "notificationId",
+		},
+		&requestflag.Flag[string]{
+			Name:      "version",
+			Usage:     `Version to retrieve. One of "draft", "published", or a version string like "v001". Defaults to "published", so a template that was never published needs "draft".`,
+			QueryPath: "version",
 		},
 	},
 	Action:          handleJourneysTemplatesRetrieve,
