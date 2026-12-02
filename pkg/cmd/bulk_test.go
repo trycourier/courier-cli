@@ -113,7 +113,7 @@ func TestBulkCreateJob(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"bulk", "create-job",
-			"--message", "{event: welcome-series, brand: bnd_01kx4mrd0pfzw8wt7pn7p2fzag, content: {body: body, title: title}, data: {campaign: bar}, locale: {foo: {foo: bar}}, override: {foo: bar}, template: template}",
+			"--message", "{event: welcome-series, brand: bnd_01kx4mrd0pfzw8wt7pn7p2fzag, content: {body: body, title: title}, data: {campaign: bar}, locale: {foo: {foo: bar}}, message: {brand_id: brand_id, channels: {foo: {brand_id: brand_id, if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, providers: [string], routing_method: all, timeouts: {channel: 0, provider: 0}}}, content: {body: body, title: title}, data: {foo: bar}, metadata: {event: event, tags: [string], trace_id: trace_id, utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, providers: {foo: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, timeouts: 0}}, routing: {channels: [string], method: all}, template: template}, override: {foo: bar}, template: template}",
 		)
 	})
 
@@ -131,6 +131,7 @@ func TestBulkCreateJob(t *testing.T) {
 			"--message.content", "{body: body, title: title}",
 			"--message.data", "{campaign: bar}",
 			"--message.locale", "{foo: {foo: bar}}",
+			"--message.message", "{brand_id: brand_id, channels: {foo: {brand_id: brand_id, if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, providers: [string], routing_method: all, timeouts: {channel: 0, provider: 0}}}, content: {body: body, title: title}, data: {foo: bar}, metadata: {event: event, tags: [string], trace_id: trace_id, utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, providers: {foo: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, timeouts: 0}}, routing: {channels: [string], method: all}, template: template}",
 			"--message.override", "{foo: bar}",
 			"--message.template", "template",
 		)
@@ -150,6 +151,61 @@ func TestBulkCreateJob(t *testing.T) {
 			"  locale:\n" +
 			"    foo:\n" +
 			"      foo: bar\n" +
+			"  message:\n" +
+			"    brand_id: brand_id\n" +
+			"    channels:\n" +
+			"      foo:\n" +
+			"        brand_id: brand_id\n" +
+			"        if: if\n" +
+			"        metadata:\n" +
+			"          utm:\n" +
+			"            campaign: campaign\n" +
+			"            content: content\n" +
+			"            medium: medium\n" +
+			"            source: source\n" +
+			"            term: term\n" +
+			"        override:\n" +
+			"          foo: bar\n" +
+			"        providers:\n" +
+			"          - string\n" +
+			"        routing_method: all\n" +
+			"        timeouts:\n" +
+			"          channel: 0\n" +
+			"          provider: 0\n" +
+			"    content:\n" +
+			"      body: body\n" +
+			"      title: title\n" +
+			"    data:\n" +
+			"      foo: bar\n" +
+			"    metadata:\n" +
+			"      event: event\n" +
+			"      tags:\n" +
+			"        - string\n" +
+			"      trace_id: trace_id\n" +
+			"      utm:\n" +
+			"        campaign: campaign\n" +
+			"        content: content\n" +
+			"        medium: medium\n" +
+			"        source: source\n" +
+			"        term: term\n" +
+			"    providers:\n" +
+			"      foo:\n" +
+			"        if: if\n" +
+			"        metadata:\n" +
+			"          utm:\n" +
+			"            campaign: campaign\n" +
+			"            content: content\n" +
+			"            medium: medium\n" +
+			"            source: source\n" +
+			"            term: term\n" +
+			"        override:\n" +
+			"          foo: bar\n" +
+			"        timeouts: 0\n" +
+			"    routing:\n" +
+			"      channels:\n" +
+			"        - string\n" +
+			"      method: all\n" +
+			"    template: template\n" +
 			"  override:\n" +
 			"    foo: bar\n" +
 			"  template: template\n")

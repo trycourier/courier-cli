@@ -112,9 +112,9 @@ var usersTokensDelete = cli.Command{
 	HideHelpCommand: true,
 }
 
-var usersTokensAddMultiple = cli.Command{
+var usersTokensAddMultiple = requestflag.WithInnerFlags(cli.Command{
 	Name:    "add-multiple",
-	Usage:   "Registers several device tokens for a user in one call, overwriting any stored\ntoken with a matching value.",
+	Usage:   "Replaces a user's device tokens with the list you send. Every stored token that\nisn't in the list is deleted. To add or update one token and keep the rest, use\n`PUT /users/{user_id}/tokens/{token}`.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -122,10 +122,49 @@ var usersTokensAddMultiple = cli.Command{
 			Required:  true,
 			PathParam: "user_id",
 		},
+		&requestflag.Flag[[]map[string]any]{
+			Name:     "token",
+			Usage:    "Every device token the user should have after this call.",
+			Required: true,
+			BodyPath: "tokens",
+		},
 	},
 	Action:          handleUsersTokensAddMultiple,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"token": {
+		&requestflag.InnerFlag[string]{
+			Name:       "token.token",
+			Usage:      "Full body of the token. Must match token in URL path parameter.",
+			InnerField: "token",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "token.provider-key",
+			Usage:      `Allowed values: "firebase-fcm", "apn", "expo", "onesignal".`,
+			InnerField: "provider_key",
+		},
+		&requestflag.InnerFlag[map[string]any]{
+			Name:       "token.device",
+			Usage:      "Information about the device the token came from.",
+			InnerField: "device",
+		},
+		&requestflag.InnerFlag[any]{
+			Name:       "token.expiry-date",
+			Usage:      "When the token expires. Accepts a date, or the boolean `false` to disable expiration entirely. ISO 8601 is recommended (for example `2026-10-25T00:00:00.000Z`). A value that cannot be parsed as a date is rejected; it is not treated as \"no expiration\" and does not fall back to the default. `true` is not a supported value. Omit the field to use the default, which expires a token that has not been re-registered for 60 days.",
+			InnerField: "expiry_date",
+		},
+		&requestflag.InnerFlag[any]{
+			Name:       "token.properties",
+			Usage:      "Properties about the token.",
+			InnerField: "properties",
+		},
+		&requestflag.InnerFlag[map[string]any]{
+			Name:       "token.tracking",
+			Usage:      "Tracking information about the device the token came from.",
+			InnerField: "tracking",
+		},
+	},
+})
 
 var usersTokensAddSingle = requestflag.WithInnerFlags(cli.Command{
 	Name:    "add-single",
@@ -404,14 +443,21 @@ func handleUsersTokensAddMultiple(ctx context.Context, cmd *cli.Command) error {
 		cmd,
 		apiquery.NestedQueryFormatBrackets,
 		apiquery.ArrayQueryFormatComma,
-		EmptyBody,
+		ApplicationJSON,
 		false,
 	)
 	if err != nil {
 		return err
 	}
 
-	return client.Users.Tokens.AddMultiple(ctx, cmd.Value("user-id").(string), options...)
+	params := courier.UserTokenAddMultipleParams{}
+
+	return client.Users.Tokens.AddMultiple(
+		ctx,
+		cmd.Value("user-id").(string),
+		params,
+		options...,
+	)
 }
 
 func handleUsersTokensAddSingle(ctx context.Context, cmd *cli.Command) error {

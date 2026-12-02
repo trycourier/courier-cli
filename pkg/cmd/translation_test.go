@@ -8,19 +8,6 @@ import (
 	"github.com/trycourier/courier-cli/v6/internal/mocktest"
 )
 
-func TestTranslationsRetrieve(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"translations", "retrieve",
-			"--domain", "domain",
-			"--locale", "locale",
-		)
-	})
-}
-
 func TestTranslationsUpdate(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {
