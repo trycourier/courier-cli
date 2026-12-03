@@ -212,7 +212,7 @@ var notificationsPutContent = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "content",
-			Usage:    "Elemental content payload. The server defaults `version` when omitted.",
+			Usage:    "Elemental content payload. It replaces the template's draft content.",
 			Required: true,
 			BodyPath: "content",
 		},
@@ -233,7 +233,7 @@ var notificationsPutContent = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "content.version",
-			Usage:      "Content version identifier (e.g., `2022-01-01`). Optional; server defaults when omitted.",
+			Usage:      "The Elemental content version. Use `2022-01-01`. A request without it is rejected.",
 			InnerField: "version",
 		},
 	},
