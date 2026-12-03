@@ -174,7 +174,7 @@ var notificationsListVersions = cli.Command{
 
 var notificationsPublish = cli.Command{
 	Name:    "publish",
-	Usage:   "Publish a notification template. Publishes the current draft by default. Pass a\nversion in the request body to publish a specific historical version. Publishing\na historical version also replaces the draft with it, so unpublished changes are\nlost.",
+	Usage:   "Publish a notification template. Publishes the current draft by default. Pass a\nversion in the request body to publish a specific historical version. Publishing\na historical version restores that version's content to the draft and publishes\nit as a new version, so unpublished content changes are lost. The template's\nname and tags aren't versioned and stay as they are.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -363,7 +363,7 @@ var notificationsPutLocale = requestflag.WithInnerFlags(cli.Command{
 
 var notificationsReplace = cli.Command{
 	Name:    "replace",
-	Usage:   "Replaces a notification template in full, so send every field rather than only\nthe ones you want changed. Publish separately to make it live. To edit, start\nfrom the draft (`GET /notifications/{id}?version=draft`), not the published\nversion, or unpublished changes are lost.",
+	Usage:   "Replaces a notification template in full, so send every field rather than only\nthe ones you want changed. The name and tags take effect right away, on the\npublished template too. Content changes stay on the draft until you publish. To\nedit content, start from the draft (`GET /notifications/{id}?version=draft`),\nnot the published version, or unpublished content changes are lost.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
