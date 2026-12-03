@@ -16,7 +16,7 @@ import (
 
 var tenantsTemplatesVersionsRetrieve = cli.Command{
 	Name:    "retrieve",
-	Usage:   "Returns one version of a tenant template, addressed by version number or by\nlatest, with its content and publish timestamp.",
+	Usage:   "Returns one version of a tenant template, addressed by its version string or by\n`latest` or `published`, with its content and publish timestamp.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
