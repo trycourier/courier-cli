@@ -193,7 +193,7 @@ var journeysListVersions = cli.Command{
 
 var journeysPublish = cli.Command{
 	Name:    "publish",
-	Usage:   "Publishes a journey's current draft as a new version, making it live for new\nruns. Pass a version instead to roll back to an earlier one.",
+	Usage:   "Publishes a journey's current draft as a new version, making it live for new\nruns. Pass a version instead to roll back to an earlier one. A rollback also\nreplaces the draft with that version, so unpublished changes are lost.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -220,7 +220,7 @@ var journeysPublish = cli.Command{
 
 var journeysReplace = cli.Command{
 	Name:    "replace",
-	Usage:   "Replaces a journey's working draft, leaving the published version live until you\npublish. Reach for this when editing a journey already running.",
+	Usage:   "Replaces a journey's working draft, leaving the published version live until you\npublish. Reach for this when editing a journey already running. Start from the\ndraft (`GET /journeys/{templateId}?version=draft`), not the published version,\nor unpublished changes are lost.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

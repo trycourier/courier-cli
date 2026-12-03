@@ -174,7 +174,7 @@ var notificationsListVersions = cli.Command{
 
 var notificationsPublish = cli.Command{
 	Name:    "publish",
-	Usage:   "Publish a notification template. Publishes the current draft by default. Pass a\nversion in the request body to publish a specific historical version.",
+	Usage:   "Publish a notification template. Publishes the current draft by default. Pass a\nversion in the request body to publish a specific historical version. Publishing\na historical version also replaces the draft with it, so unpublished changes are\nlost.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -202,7 +202,7 @@ var notificationsPublish = cli.Command{
 
 var notificationsPutContent = requestflag.WithInnerFlags(cli.Command{
 	Name:    "put-content",
-	Usage:   "Replaces all Elemental content in a template, overwriting every existing\nelement. Supported for V2 templates only, not V1 blocks and channels.",
+	Usage:   "Replaces all Elemental content in a template, overwriting every existing\nelement. Supported for V2 templates only, not V1 blocks and channels. To edit,\nstart from the draft's content\n(`GET /notifications/{id}/content?version=draft`), or unpublished changes are\nlost.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -363,7 +363,7 @@ var notificationsPutLocale = requestflag.WithInnerFlags(cli.Command{
 
 var notificationsReplace = cli.Command{
 	Name:    "replace",
-	Usage:   "Replaces a notification template in full, so send every field rather than only\nthe ones you want changed. Publish separately to make it live.",
+	Usage:   "Replaces a notification template in full, so send every field rather than only\nthe ones you want changed. Publish separately to make it live. To edit, start\nfrom the draft (`GET /notifications/{id}?version=draft`), not the published\nversion, or unpublished changes are lost.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
