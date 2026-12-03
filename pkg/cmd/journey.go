@@ -178,7 +178,7 @@ var journeysInvoke = cli.Command{
 
 var journeysListVersions = cli.Command{
 	Name:    "list-versions",
-	Usage:   "Lists a journey's published versions, most recent first, so you have a version\nid to roll back to. Paged by cursor.",
+	Usage:   "Lists a journey's published versions, most recent first, so you have a version\nid to roll back to. Every version comes back in one page.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
