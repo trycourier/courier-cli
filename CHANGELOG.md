@@ -1,5 +1,19 @@
 # Changelog
 
+## [6.4.2](https://github.com/trycourier/courier-cli/compare/v6.4.1...v6.4.2) (2026-12-03)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#169](https://github.com/trycourier/courier-cli/issues/169)) ([8480ce4](https://github.com/trycourier/courier-cli/commit/8480ce4db4f69bf2fc16490cbe533f4253b75437))
+
+
+### Documentation
+
+* **api:** say profile preferences are the legacy store and a replace keeps them [C-22760] ([#172](https://github.com/trycourier/courier-cli/issues/172)) ([fe0af93](https://github.com/trycourier/courier-cli/commit/fe0af93a65a6ac672ea8d5fe133eee070361ea2f))
+* **api:** say replaces start from the draft and rollbacks replace it; real tenant template versions [C-22756] ([#171](https://github.com/trycourier/courier-cli/issues/171)) ([9a13b87](https://github.com/trycourier/courier-cli/commit/9a13b872c3247e2ff4f60a3bd523d08fbde8cf29))
+* **api:** say template name and tags aren't versioned, and tenant template reads report v0 [C-22756] ([#173](https://github.com/trycourier/courier-cli/issues/173)) ([ee476f4](https://github.com/trycourier/courier-cli/commit/ee476f45bdec7333fc5866341238bd60053451a3))
+
 ## [6.4.1](https://github.com/trycourier/courier-cli/compare/v6.4.0...v6.4.1) (2026-12-03)
 
 
