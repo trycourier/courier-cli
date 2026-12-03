@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.1](https://github.com/trycourier/courier-cli/compare/v6.4.0...v6.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** say journey versions come back in one page, with the journey's created time ([#167](https://github.com/trycourier/courier-cli/issues/167)) ([2962999](https://github.com/trycourier/courier-cli/commit/2962999d80de09d7e75309b0f49cfbbfb4c41cb8))
+
 ## [6.4.0](https://github.com/trycourier/courier-cli/compare/v6.3.0...v6.4.0) (2026-12-03)
 
 
