@@ -1,5 +1,24 @@
 # Changelog
 
+## [6.4.0](https://github.com/trycourier/courier-cli/compare/v6.3.0...v6.4.0) (2026-12-03)
+
+
+### Features
+
+* **api:** journey template versions, optional recipient _type, accurate descriptions ([#165](https://github.com/trycourier/courier-cli/issues/165)) ([bae20f5](https://github.com/trycourier/courier-cli/commit/bae20f519206b3de8616b0554c6788155ff1f8dd))
+
+
+### Bug Fixes
+
+* **api:** content replace requires version ([#166](https://github.com/trycourier/courier-cli/issues/166)) ([9d2912a](https://github.com/trycourier/courier-cli/commit/9d2912ad3b2772ccc2fceaa83c3a114c6ee58061))
+* **api:** correct request shapes the MCP end-to-end run found ([#164](https://github.com/trycourier/courier-cli/issues/164)) ([299a5cc](https://github.com/trycourier/courier-cli/commit/299a5ccde9c6984dbd09e7158b09f14b44666320))
+* **api:** say what deleting a provider does to routing strategies ([#286](https://github.com/trycourier/courier-cli/issues/286)) ([#163](https://github.com/trycourier/courier-cli/issues/163)) ([241471d](https://github.com/trycourier/courier-cli/commit/241471da11922a10033ad996e880c377449af92f))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#161](https://github.com/trycourier/courier-cli/issues/161)) ([ae0e2a0](https://github.com/trycourier/courier-cli/commit/ae0e2a04e0d17c21ddb7156feae239f25fb64533))
+
 ## [6.3.0](https://github.com/trycourier/courier-cli/compare/v6.2.0...v6.3.0) (2026-11-24)
 
 
