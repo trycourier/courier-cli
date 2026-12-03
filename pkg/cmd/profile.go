@@ -44,7 +44,7 @@ var profilesCreate = cli.Command{
 
 var profilesRetrieve = cli.Command{
 	Name:    "retrieve",
-	Usage:   "Returns a user's stored profile and preferences, including the email address,\nphone number, and push tokens Courier can reach them on.",
+	Usage:   "Returns a user's stored profile, including the email address, phone number, and\npush tokens Courier can reach them on. `preferences` holds the legacy\nper-notification and per-category preferences, which sends still apply. For\nsubscription topic preferences, use `GET /users/{user_id}/preferences`.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -113,7 +113,7 @@ var profilesDelete = cli.Command{
 
 var profilesReplace = cli.Command{
 	Name:    "replace",
-	Usage:   "Overwrites a user profile in full, removing any key absent from the request\nbody. Use the patch endpoint when changing a single field.",
+	Usage:   "Overwrites a user profile in full, removing any key absent from the request\nbody. Use the patch endpoint when changing a single field. The legacy\n`preferences` are kept apart from `profile` on the user's record, so a replace\nleaves them unchanged.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
