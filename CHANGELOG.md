@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.4.3](https://github.com/trycourier/courier-cli/compare/v6.4.2...v6.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** metrics take lookback or start/end, not both, and lookback has no default ([#176](https://github.com/trycourier/courier-cli/issues/176)) ([bcb42c3](https://github.com/trycourier/courier-cli/commit/bcb42c3ff30b5c0cc24fc940197ce3a8c666f7d9))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#174](https://github.com/trycourier/courier-cli/issues/174)) ([aaa66ab](https://github.com/trycourier/courier-cli/commit/aaa66abfaa9b0d8b87766aa67fdd494cf1327842))
+
 ## [6.4.2](https://github.com/trycourier/courier-cli/compare/v6.4.1...v6.4.2) (2026-12-03)
 
 
