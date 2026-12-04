@@ -36,7 +36,7 @@ var messagesList = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[*bool]{
 			Name:      "archived",
-			Usage:     "A boolean value that indicates whether archived messages should be included in the response.",
+			Usage:     "Filters on archive state. `true` returns only archived messages, and `false` returns only messages that are not archived. Leave it out to return both.",
 			QueryPath: "archived",
 		},
 		&requestflag.Flag[*string]{
