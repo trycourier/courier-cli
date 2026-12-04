@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.4](https://github.com/trycourier/courier-cli/compare/v6.4.3...v6.4.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#177](https://github.com/trycourier/courier-cli/issues/177)) ([1596707](https://github.com/trycourier/courier-cli/commit/1596707cd1d053dfa0b3fd09ff76f91e65d88418))
+
 ## [6.4.3](https://github.com/trycourier/courier-cli/compare/v6.4.2...v6.4.3) (2026-12-03)
 
 
