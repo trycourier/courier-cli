@@ -19,7 +19,7 @@ func TestProfilesCreate(t *testing.T) {
 			"--user-id", "user_id",
 			"--profile", "{email: bar, phone_number: bar}",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -35,7 +35,7 @@ func TestProfilesCreate(t *testing.T) {
 			"profiles", "create",
 			"--user-id", "user_id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

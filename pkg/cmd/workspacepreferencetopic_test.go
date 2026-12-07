@@ -26,7 +26,7 @@ func TestWorkspacePreferencesTopicsCreate(t *testing.T) {
 			"--routing-option", "[direct_message]",
 			"--topic-data", "{foo: bar}",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -53,7 +53,7 @@ func TestWorkspacePreferencesTopicsCreate(t *testing.T) {
 			"--routing-option", "[direct_message]",
 			"--topic-data", "{foo: bar}",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -96,7 +96,7 @@ func TestWorkspacePreferencesTopicsCreate(t *testing.T) {
 			"workspace-preferences:topics", "create",
 			"--section-id", "section_id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

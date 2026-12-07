@@ -23,7 +23,7 @@ func TestRoutingStrategiesCreate(t *testing.T) {
 			"--providers", "{sendgrid: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {}, timeouts: 0}}",
 			"--tag", "[production, email]",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -44,7 +44,7 @@ func TestRoutingStrategiesCreate(t *testing.T) {
 			"--providers", "{sendgrid: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {}, timeouts: 0}}",
 			"--tag", "[production, email]",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -97,7 +97,7 @@ func TestRoutingStrategiesCreate(t *testing.T) {
 			"--api-key", "string",
 			"routing-strategies", "create",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

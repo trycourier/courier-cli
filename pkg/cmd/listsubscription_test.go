@@ -33,7 +33,7 @@ func TestListsSubscriptionsAdd(t *testing.T) {
 			"--recipient", "{recipientId: user_abc, preferences: {categories: {foo: {status: OPTED_IN, channel_preferences: [{channel: direct_message}], rules: [{until: until, start: start}]}}, notifications: {foo: {status: OPTED_IN, channel_preferences: [{channel: direct_message}], rules: [{until: until, start: start}]}}}}",
 			"--recipient", "{recipientId: user_def, preferences: {categories: {foo: {status: OPTED_IN, channel_preferences: [{channel: direct_message}], rules: [{until: until, start: start}]}}, notifications: {foo: {status: OPTED_IN, channel_preferences: [{channel: direct_message}], rules: [{until: until, start: start}]}}}}",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -52,7 +52,7 @@ func TestListsSubscriptionsAdd(t *testing.T) {
 			"--recipient.recipient-id", "user_def",
 			"--recipient.preferences", "{categories: {foo: {status: OPTED_IN, channel_preferences: [{channel: direct_message}], rules: [{until: until, start: start}]}}, notifications: {foo: {status: OPTED_IN, channel_preferences: [{channel: direct_message}], rules: [{until: until, start: start}]}}}",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -102,7 +102,7 @@ func TestListsSubscriptionsAdd(t *testing.T) {
 			"lists:subscriptions", "add",
 			"--list-id", "list_id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

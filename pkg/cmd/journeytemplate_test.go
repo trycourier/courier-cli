@@ -22,7 +22,7 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"--provider-key", "x",
 			"--state", "state",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -45,7 +45,7 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"--provider-key", "x",
 			"--state", "state",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -138,7 +138,7 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"journeys:templates", "create",
 			"--template-id", "x",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -208,7 +208,7 @@ func TestJourneysTemplatesPublish(t *testing.T) {
 			"--notification-id", "x",
 			"--version", "v321669910225",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -222,7 +222,7 @@ func TestJourneysTemplatesPublish(t *testing.T) {
 			"--template-id", "x",
 			"--notification-id", "x",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

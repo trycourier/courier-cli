@@ -23,7 +23,7 @@ func TestJourneysCreate(t *testing.T) {
 			"--enabled=true",
 			"--state", "DRAFT",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -93,7 +93,7 @@ func TestJourneysCreate(t *testing.T) {
 			"--api-key", "string",
 			"journeys", "create",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -145,7 +145,7 @@ func TestJourneysCancel(t *testing.T) {
 			"journeys", "cancel",
 			"--cancelation-token", "x",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -157,7 +157,7 @@ func TestJourneysCancel(t *testing.T) {
 			"--api-key", "string",
 			"journeys", "cancel",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -174,7 +174,7 @@ func TestJourneysInvoke(t *testing.T) {
 			"--profile", "{foo: bar}",
 			"--user-id", "user-123",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -193,7 +193,7 @@ func TestJourneysInvoke(t *testing.T) {
 			"journeys", "invoke",
 			"--template-id", "templateId",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -220,7 +220,7 @@ func TestJourneysPublish(t *testing.T) {
 			"--template-id", "x",
 			"--version", "v321669910225",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -233,7 +233,7 @@ func TestJourneysPublish(t *testing.T) {
 			"journeys", "publish",
 			"--template-id", "x",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

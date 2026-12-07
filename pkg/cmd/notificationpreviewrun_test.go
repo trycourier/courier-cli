@@ -23,7 +23,7 @@ func TestNotificationsPreviewsRunsCreate(t *testing.T) {
 			"--locale", "locale",
 			"--template-version", "draft",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -44,7 +44,7 @@ func TestNotificationsPreviewsRunsCreate(t *testing.T) {
 			"notifications:previews:runs", "create",
 			"--id", "id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

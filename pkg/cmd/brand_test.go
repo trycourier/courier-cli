@@ -21,7 +21,7 @@ func TestBrandsCreate(t *testing.T) {
 			"--id", "id",
 			"--snippets", "{items: [{name: name, value: value}]}",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -41,7 +41,7 @@ func TestBrandsCreate(t *testing.T) {
 			"--id", "id",
 			"--snippets.items", "[{name: name, value: value}]",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -119,7 +119,7 @@ func TestBrandsCreate(t *testing.T) {
 			"--api-key", "string",
 			"brands", "create",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
