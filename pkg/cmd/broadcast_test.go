@@ -127,7 +127,7 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"--api-key", "string",
 			"broadcasts", "put-content",
 			"--broadcast-id", "broadcastId",
-			"--content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}",
+			"--content", "{elements: [{channels: [string], loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}",
 			"--state", "DRAFT",
 		)
 	})
@@ -142,7 +142,7 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"--api-key", "string",
 			"broadcasts", "put-content",
 			"--broadcast-id", "broadcastId",
-			"--content.elements", "[{channels: [string], if: if, loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}]",
+			"--content.elements", "[{channels: [string], loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}]",
 			"--content.version", "2022-01-01",
 			"--state", "DRAFT",
 		)
@@ -155,7 +155,6 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"  elements:\n" +
 			"    - channels:\n" +
 			"        - string\n" +
-			"      if: if\n" +
 			"      loop: loop\n" +
 			"      ref: ref\n" +
 			"      title: Spring Sale is here\n" +
