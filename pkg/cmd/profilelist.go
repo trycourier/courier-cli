@@ -51,7 +51,7 @@ var profilesListsDelete = cli.Command{
 
 var profilesListsSubscribe = requestflag.WithInnerFlags(cli.Command{
 	Name:    "subscribe",
-	Usage:   "Subscribes a user to one or more lists, creating any list that does not yet\nexist. Optional preferences apply to each subscription.",
+	Usage:   "Subscribes a user to one or more lists, creating any list that does not yet\nexist. Optional preferences apply to each subscription. For a list the user is\nalready on, the stored subscription preferences are kept, and any preferences\nyou send are merged into them: each notification you include is updated, and the\nothers stay as they are. Returns 409 if a subscription keeps changing while it\nis being updated.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
