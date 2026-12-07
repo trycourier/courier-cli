@@ -19,7 +19,7 @@ func TestNotificationsCreate(t *testing.T) {
 			"--notification", "{brand: {id: bnd_01kx4mrd0pfzw8wt7pn7p2fzag}, content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], loop: loop, ref: ref, title: Welcome!, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{data.name}}.', elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}, name: Welcome Email, routing: {strategy_id: rs_01kx4h2jdafq8bk9amzvy6hbv0}, subscription: {topic_id: pt_01kx4h2jdafq8bk9a26x0kvd1t}, tags: [onboarding, welcome], email: {bcc: [string], cc: [string], from: from, reply_to: reply_to}, alias: welcome}",
 			"--state", "DRAFT",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -126,7 +126,7 @@ func TestNotificationsCreate(t *testing.T) {
 			"--api-key", "string",
 			"notifications", "create",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -211,7 +211,7 @@ func TestNotificationsPublish(t *testing.T) {
 			"--id", "id",
 			"--version", "v321669910225",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -224,7 +224,7 @@ func TestNotificationsPublish(t *testing.T) {
 			"notifications", "publish",
 			"--id", "id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

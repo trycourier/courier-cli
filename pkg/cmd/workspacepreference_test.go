@@ -20,7 +20,7 @@ func TestWorkspacePreferencesCreate(t *testing.T) {
 			"--has-custom-routing=true",
 			"--routing-option", "[direct_message]",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -37,7 +37,7 @@ func TestWorkspacePreferencesCreate(t *testing.T) {
 			"--api-key", "string",
 			"workspace-preferences", "create",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -104,7 +104,7 @@ func TestWorkspacePreferencesPublish(t *testing.T) {
 			"--description", "Choose what you hear from us about.",
 			"--heading", "Notification Preferences",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -119,7 +119,7 @@ func TestWorkspacePreferencesPublish(t *testing.T) {
 			"--api-key", "string",
 			"workspace-preferences", "publish",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

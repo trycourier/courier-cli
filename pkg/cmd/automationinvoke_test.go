@@ -23,7 +23,7 @@ func TestAutomationsInvokeInvokeAdHoc(t *testing.T) {
 			"--recipient", "user-yes",
 			"--template", "template",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -44,7 +44,7 @@ func TestAutomationsInvokeInvokeAdHoc(t *testing.T) {
 			"--recipient", "user-yes",
 			"--template", "template",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -85,7 +85,7 @@ func TestAutomationsInvokeInvokeAdHoc(t *testing.T) {
 			"--api-key", "string",
 			"automations:invoke", "invoke-ad-hoc",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
@@ -104,7 +104,7 @@ func TestAutomationsInvokeInvokeByTemplate(t *testing.T) {
 			"--profile", "{email: bar}",
 			"--template", "template",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -124,7 +124,7 @@ func TestAutomationsInvokeInvokeByTemplate(t *testing.T) {
 			"automations:invoke", "invoke-by-template",
 			"--template-id", "templateId",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

@@ -85,7 +85,7 @@ func TestUsersPreferencesBulkUpdate(t *testing.T) {
 			"--topic", "{status: OPTED_OUT, topic_id: pt_01kx4h2jdafq8bk99eyt3dx43x, custom_routing: [direct_message], has_custom_routing: true}",
 			"--tenant-id", "tenant_id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -109,7 +109,7 @@ func TestUsersPreferencesBulkUpdate(t *testing.T) {
 			"--topic.has-custom-routing=true",
 			"--tenant-id", "tenant_id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -135,7 +135,7 @@ func TestUsersPreferencesBulkUpdate(t *testing.T) {
 			"--user-id", "user_id",
 			"--tenant-id", "tenant_id",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }

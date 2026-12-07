@@ -21,7 +21,7 @@ func TestProvidersCreate(t *testing.T) {
 			"--settings", "{api_key: bar}",
 			"--title", "Production SendGrid",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 
@@ -38,7 +38,7 @@ func TestProvidersCreate(t *testing.T) {
 			"--api-key", "string",
 			"providers", "create",
 			"--idempotency-key", "order-ORD-456-user-123",
-			"--x-idempotency-expiration", "1785312000",
+			"--x-idempotency-expiration", "604800",
 		)
 	})
 }
