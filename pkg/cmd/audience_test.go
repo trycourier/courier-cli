@@ -30,7 +30,7 @@ func TestAudiencesUpdate(t *testing.T) {
 			"audiences", "update",
 			"--audience-id", "audience_id",
 			"--description", "Users located in the US",
-			"--filter", "{filters: [{operator: EQ, filters: [], path: profile.location, value: US}], operator: AND}",
+			"--filter", "{filters: [{operator: EQ, filters: [], path: profile.location, value: US}], operator: AND, path: path, value: string}",
 			"--name", "Engaged US Users",
 			"--operator", "AND",
 		)
@@ -49,6 +49,8 @@ func TestAudiencesUpdate(t *testing.T) {
 			"--description", "Users located in the US",
 			"--filter.filters", "[{operator: EQ, filters: [], path: profile.location, value: US}]",
 			"--filter.operator", "AND",
+			"--filter.path", "path",
+			"--filter.value", "string",
 			"--name", "Engaged US Users",
 			"--operator", "AND",
 		)
@@ -65,6 +67,8 @@ func TestAudiencesUpdate(t *testing.T) {
 			"      path: profile.location\n" +
 			"      value: US\n" +
 			"  operator: AND\n" +
+			"  path: path\n" +
+			"  value: string\n" +
 			"name: Engaged US Users\n" +
 			"operator: AND\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(

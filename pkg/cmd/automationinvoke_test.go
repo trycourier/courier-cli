@@ -16,7 +16,7 @@ func TestAutomationsInvokeInvokeAdHoc(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"automations:invoke", "invoke-ad-hoc",
-			"--automation", "{steps: [{action: delay, duration: duration, until: 20240408T080910.123}, {action: send, brand: brand, data: {foo: bar}, profile: {foo: bar}, recipient: recipient, template: 64TP5HKPFTM8VTK1Y75SJDQX9JK0}], cancelation_token: delay-send--user-yes--abc-123}",
+			"--automation", "{steps: [{action: delay, duration: duration, if: if, ref: ref, until: 20240408T080910.123}, {action: send, brand: brand, data: {foo: bar}, idempotency_expiry: idempotency_expiry, idempotency_key: idempotency_key, if: if, override: {foo: bar}, profile: {foo: bar}, recipient: recipient, ref: ref, template: 64TP5HKPFTM8VTK1Y75SJDQX9JK0}], cancelation_token: delay-send--user-yes--abc-123}",
 			"--brand", "brand",
 			"--data", "{name: bar}",
 			"--profile", "{tenant_id: bar}",
@@ -36,7 +36,7 @@ func TestAutomationsInvokeInvokeAdHoc(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"automations:invoke", "invoke-ad-hoc",
-			"--automation.steps", "[{action: delay, duration: duration, until: 20240408T080910.123}, {action: send, brand: brand, data: {foo: bar}, profile: {foo: bar}, recipient: recipient, template: 64TP5HKPFTM8VTK1Y75SJDQX9JK0}]",
+			"--automation.steps", "[{action: delay, duration: duration, if: if, ref: ref, until: 20240408T080910.123}, {action: send, brand: brand, data: {foo: bar}, idempotency_expiry: idempotency_expiry, idempotency_key: idempotency_key, if: if, override: {foo: bar}, profile: {foo: bar}, recipient: recipient, ref: ref, template: 64TP5HKPFTM8VTK1Y75SJDQX9JK0}]",
 			"--automation.cancelation-token", "delay-send--user-yes--abc-123",
 			"--brand", "brand",
 			"--data", "{name: bar}",
@@ -55,14 +55,22 @@ func TestAutomationsInvokeInvokeAdHoc(t *testing.T) {
 			"  steps:\n" +
 			"    - action: delay\n" +
 			"      duration: duration\n" +
+			"      if: if\n" +
+			"      ref: ref\n" +
 			"      until: 20240408T080910.123\n" +
 			"    - action: send\n" +
 			"      brand: brand\n" +
 			"      data:\n" +
 			"        foo: bar\n" +
+			"      idempotency_expiry: idempotency_expiry\n" +
+			"      idempotency_key: idempotency_key\n" +
+			"      if: if\n" +
+			"      override:\n" +
+			"        foo: bar\n" +
 			"      profile:\n" +
 			"        foo: bar\n" +
 			"      recipient: recipient\n" +
+			"      ref: ref\n" +
 			"      template: 64TP5HKPFTM8VTK1Y75SJDQX9JK0\n" +
 			"  cancelation_token: delay-send--user-yes--abc-123\n" +
 			"brand: brand\n" +

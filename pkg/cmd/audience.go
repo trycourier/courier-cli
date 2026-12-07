@@ -46,7 +46,7 @@ var audiencesUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "filter",
-			Usage:    "Filter configuration for audience membership containing an array of filter rules",
+			Usage:    "The audience's filter: a group of rules (`operator` and `filters`), or a single condition (`operator`, `path` and `value`).",
 			BodyPath: "filter",
 		},
 		&requestflag.Flag[*string]{
@@ -66,13 +66,23 @@ var audiencesUpdate = requestflag.WithInnerFlags(cli.Command{
 	"filter": {
 		&requestflag.InnerFlag[[]map[string]any]{
 			Name:       "filter.filters",
-			Usage:      "Array of filter rules (single conditions or nested groups)",
+			Usage:      "Array of filter rules (single conditions or nested groups). Used for a group.",
 			InnerField: "filters",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.operator",
-			Usage:      "The logical operator (AND/OR) combining the rules in `filters`. Required when `filters` contains more than one rule. If omitted, the top-level `operator` field on the request is used instead.",
+			Usage:      "For a group, the logical operator (AND/OR) combining the rules in `filters`. Required when `filters` contains more than one rule. If omitted, the top-level `operator` field on the request is used instead. For a single condition, a comparison operator such as `EQ` or `GT`.",
 			InnerField: "operator",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.path",
+			Usage:      "The attribute path from the user profile to filter on. Used for a single condition.",
+			InnerField: "path",
+		},
+		&requestflag.InnerFlag[any]{
+			Name:       "filter.value",
+			Usage:      "The value to compare against: a string, number or boolean. Send numbers and booleans as JSON numbers and booleans, because `EQ` compares types too, so `\"true\"` doesn't match `true`. Required for single filter conditions, not used for nested filter groups.",
+			InnerField: "value",
 		},
 	},
 })

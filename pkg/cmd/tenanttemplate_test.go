@@ -84,7 +84,7 @@ func TestTenantsTemplatesReplace(t *testing.T) {
 			"tenants:templates", "replace",
 			"--tenant-id", "tenant_id",
 			"--template-id", "template_id",
-			"--template", "{content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{name}}', font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_size: font_size, line_height: line_height, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01', scope: default}, channels: {foo: {brand_id: brand_id, if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, providers: [string], routing_method: all, timeouts: {channel: 0, provider: 0}}}, providers: {foo: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, timeouts: 0}}, routing: {channels: [email], method: single}}",
+			"--template", "{content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{name}}', elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01', scope: default}, channels: {foo: {brand_id: brand_id, if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, providers: [string], routing_method: all, timeouts: {channel: 0, provider: 0}}}, providers: {foo: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, timeouts: 0}}, routing: {channels: [email], method: single}}",
 			"--published=true",
 		)
 	})
@@ -100,7 +100,7 @@ func TestTenantsTemplatesReplace(t *testing.T) {
 			"tenants:templates", "replace",
 			"--tenant-id", "tenant_id",
 			"--template-id", "template_id",
-			"--template.content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{name}}', font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_size: font_size, line_height: line_height, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01', scope: default}",
+			"--template.content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{name}}', elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01', scope: default}",
 			"--template.channels", "{foo: {brand_id: brand_id, if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, providers: [string], routing_method: all, timeouts: {channel: 0, provider: 0}}}",
 			"--template.providers", "{foo: {if: if, metadata: {utm: {campaign: campaign, content: content, medium: medium, source: source, term: term}}, override: {foo: bar}, timeouts: 0}}",
 			"--template.routing", "{channels: [email], method: single}",
@@ -130,6 +130,21 @@ func TestTenantsTemplatesReplace(t *testing.T) {
 			"            bold: bold\n" +
 			"            color: color\n" +
 			"            content: Hello {{name}}\n" +
+			"            elements:\n" +
+			"              - type: string\n" +
+			"                alt_text: alt_text\n" +
+			"                bold: true\n" +
+			"                color: color\n" +
+			"                content: content\n" +
+			"                disable_tracking: true\n" +
+			"                font_size: font_size\n" +
+			"                highlight: highlight\n" +
+			"                href: href\n" +
+			"                italic: true\n" +
+			"                src: src\n" +
+			"                strikethrough: true\n" +
+			"                underline: true\n" +
+			"                width: width\n" +
 			"            font_size: font_size\n" +
 			"            format: markdown\n" +
 			"            italic: italic\n" +
@@ -137,12 +152,30 @@ func TestTenantsTemplatesReplace(t *testing.T) {
 			"            locales:\n" +
 			"              foo:\n" +
 			"                content: content\n" +
+			"                elements:\n" +
+			"                  - foo: bar\n" +
+			"                href: href\n" +
+			"                raw:\n" +
+			"                  foo: bar\n" +
+			"                src: src\n" +
+			"                title: title\n" +
 			"            strikethrough: strikethrough\n" +
 			"            text_style: text\n" +
 			"            underline: underline\n" +
 			"            type: text\n" +
+			"        font_family: font_family\n" +
 			"        font_size: font_size\n" +
 			"        line_height: line_height\n" +
+			"        locales:\n" +
+			"          foo:\n" +
+			"            content: content\n" +
+			"            elements:\n" +
+			"              - foo: bar\n" +
+			"            href: href\n" +
+			"            raw:\n" +
+			"              foo: bar\n" +
+			"            src: src\n" +
+			"            title: title\n" +
 			"        padding: padding\n" +
 			"        raw:\n" +
 			"          foo: bar\n" +

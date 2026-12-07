@@ -80,17 +80,22 @@ var profilesUpdate = requestflag.WithInnerFlags(cli.Command{
 	"patch": {
 		&requestflag.InnerFlag[string]{
 			Name:       "patch.op",
-			Usage:      "The operation to perform.",
+			Usage:      "The operation to perform: `add`, `remove`, `replace`, `move`, `copy` or `test`.",
 			InnerField: "op",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "patch.path",
-			Usage:      "The JSON path specifying the part of the profile to operate on.",
+			Usage:      "The JSON Pointer to the part of the profile to operate on, such as `/email`.",
 			InnerField: "path",
 		},
 		&requestflag.InnerFlag[string]{
+			Name:       "patch.from",
+			Usage:      "The JSON Pointer to copy or move from, for `move` and `copy`.",
+			InnerField: "from",
+		},
+		&requestflag.InnerFlag[any]{
 			Name:       "patch.value",
-			Usage:      "The value for the operation.",
+			Usage:      "The value for `add`, `replace` and `test`, as any JSON value: a string, number, boolean, object, array or null. `remove`, `move` and `copy` take no value.",
 			InnerField: "value",
 		},
 	},
