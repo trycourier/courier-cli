@@ -2,4 +2,4 @@
 
 package cmd
 
-const Version = "6.4.3" // x-release-please-version
+const Version = "6.5.0" // x-release-please-version
