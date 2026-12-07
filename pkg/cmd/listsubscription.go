@@ -36,7 +36,7 @@ var listsSubscriptionsList = cli.Command{
 
 var listsSubscriptionsAdd = requestflag.WithInnerFlags(cli.Command{
 	Name:    "add",
-	Usage:   "Subscribes additional users to the list, without modifying existing\nsubscriptions. If the list does not exist, it will be automatically created.",
+	Usage:   "Subscribes additional users to the list, without modifying existing\nsubscriptions. A user who is already subscribed keeps their stored subscription\npreferences, and any preferences you send for them are merged into the stored\nones: each notification you include is updated, and the others stay as they are.\nIf the list does not exist, it will be automatically created. Returns 409 if the\nlist is archived, or if a subscription keeps changing while it is being updated.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
