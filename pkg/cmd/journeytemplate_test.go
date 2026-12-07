@@ -18,7 +18,7 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"journeys:templates", "create",
 			"--template-id", "x",
 			"--channel", "email",
-			"--notification", "{brand: {id: id}, content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Welcome!, font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_size: font_size, line_height: line_height, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}, name: Welcome email, subscription: {topic_id: topic_id}, tags: [string]}",
+			"--notification", "{brand: {id: id}, content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Welcome!, elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}, name: Welcome email, subscription: {topic_id: topic_id}, tags: [string]}",
 			"--provider-key", "x",
 			"--state", "state",
 			"--idempotency-key", "order-ORD-456-user-123",
@@ -38,7 +38,7 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"--template-id", "x",
 			"--channel", "email",
 			"--notification.brand", "{id: id}",
-			"--notification.content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Welcome!, font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_size: font_size, line_height: line_height, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}",
+			"--notification.content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Welcome!, elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}",
 			"--notification.name", "Welcome email",
 			"--notification.subscription", "{topic_id: topic_id}",
 			"--notification.tags", "[string]",
@@ -74,6 +74,21 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"            bold: bold\n" +
 			"            color: color\n" +
 			"            content: Welcome!\n" +
+			"            elements:\n" +
+			"              - type: string\n" +
+			"                alt_text: alt_text\n" +
+			"                bold: true\n" +
+			"                color: color\n" +
+			"                content: content\n" +
+			"                disable_tracking: true\n" +
+			"                font_size: font_size\n" +
+			"                highlight: highlight\n" +
+			"                href: href\n" +
+			"                italic: true\n" +
+			"                src: src\n" +
+			"                strikethrough: true\n" +
+			"                underline: true\n" +
+			"                width: width\n" +
 			"            font_size: font_size\n" +
 			"            format: markdown\n" +
 			"            italic: italic\n" +
@@ -81,12 +96,30 @@ func TestJourneysTemplatesCreate(t *testing.T) {
 			"            locales:\n" +
 			"              foo:\n" +
 			"                content: content\n" +
+			"                elements:\n" +
+			"                  - foo: bar\n" +
+			"                href: href\n" +
+			"                raw:\n" +
+			"                  foo: bar\n" +
+			"                src: src\n" +
+			"                title: title\n" +
 			"            strikethrough: strikethrough\n" +
 			"            text_style: text\n" +
 			"            underline: underline\n" +
 			"            type: text\n" +
+			"        font_family: font_family\n" +
 			"        font_size: font_size\n" +
 			"        line_height: line_height\n" +
+			"        locales:\n" +
+			"          foo:\n" +
+			"            content: content\n" +
+			"            elements:\n" +
+			"              - foo: bar\n" +
+			"            href: href\n" +
+			"            raw:\n" +
+			"              foo: bar\n" +
+			"            src: src\n" +
+			"            title: title\n" +
 			"        padding: padding\n" +
 			"        raw:\n" +
 			"          foo: bar\n" +
@@ -203,7 +236,7 @@ func TestJourneysTemplatesPutContent(t *testing.T) {
 			"journeys:templates", "put-content",
 			"--template-id", "x",
 			"--notification-id", "x",
-			"--content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], loop: loop, ref: ref, title: Welcome!, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{data.name}}.', font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_size: font_size, line_height: line_height, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}",
+			"--content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], loop: loop, ref: ref, title: Welcome!, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{data.name}}.', elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}], version: '2022-01-01'}",
 			"--state", "DRAFT",
 		)
 	})
@@ -219,7 +252,7 @@ func TestJourneysTemplatesPutContent(t *testing.T) {
 			"journeys:templates", "put-content",
 			"--template-id", "x",
 			"--notification-id", "x",
-			"--content.elements", "[{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], loop: loop, ref: ref, title: Welcome!, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{data.name}}.', font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_size: font_size, line_height: line_height, padding: padding, raw: {foo: bar}, type: channel}]",
+			"--content.elements", "[{channels: [string], if: if, loop: loop, ref: ref, channel: email, elements: [{channels: [string], loop: loop, ref: ref, title: Welcome!, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: 'Hello {{data.name}}.', elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], font_family: font_family, font_size: font_size, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, padding: padding, raw: {foo: bar}, type: channel}]",
 			"--content.version", "2022-01-01",
 			"--state", "DRAFT",
 		)
@@ -252,6 +285,21 @@ func TestJourneysTemplatesPutContent(t *testing.T) {
 			"          bold: bold\n" +
 			"          color: color\n" +
 			"          content: Hello {{data.name}}.\n" +
+			"          elements:\n" +
+			"            - type: string\n" +
+			"              alt_text: alt_text\n" +
+			"              bold: true\n" +
+			"              color: color\n" +
+			"              content: content\n" +
+			"              disable_tracking: true\n" +
+			"              font_size: font_size\n" +
+			"              highlight: highlight\n" +
+			"              href: href\n" +
+			"              italic: true\n" +
+			"              src: src\n" +
+			"              strikethrough: true\n" +
+			"              underline: true\n" +
+			"              width: width\n" +
 			"          font_size: font_size\n" +
 			"          format: markdown\n" +
 			"          italic: italic\n" +
@@ -259,12 +307,30 @@ func TestJourneysTemplatesPutContent(t *testing.T) {
 			"          locales:\n" +
 			"            foo:\n" +
 			"              content: content\n" +
+			"              elements:\n" +
+			"                - foo: bar\n" +
+			"              href: href\n" +
+			"              raw:\n" +
+			"                foo: bar\n" +
+			"              src: src\n" +
+			"              title: title\n" +
 			"          strikethrough: strikethrough\n" +
 			"          text_style: text\n" +
 			"          underline: underline\n" +
 			"          type: text\n" +
+			"      font_family: font_family\n" +
 			"      font_size: font_size\n" +
 			"      line_height: line_height\n" +
+			"      locales:\n" +
+			"        foo:\n" +
+			"          content: content\n" +
+			"          elements:\n" +
+			"            - foo: bar\n" +
+			"          href: href\n" +
+			"          raw:\n" +
+			"            foo: bar\n" +
+			"          src: src\n" +
+			"          title: title\n" +
 			"      padding: padding\n" +
 			"      raw:\n" +
 			"        foo: bar\n" +
@@ -370,7 +436,7 @@ func TestJourneysTemplatesReplace(t *testing.T) {
 			"journeys:templates", "replace",
 			"--template-id", "x",
 			"--notification-id", "x",
-			"--notification", "{brand: {id: id}, content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: content, font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}, name: name, subscription: {topic_id: topic_id}, tags: [string]}",
+			"--notification", "{brand: {id: id}, content: {elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: content, elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}, name: name, subscription: {topic_id: topic_id}, tags: [string]}",
 			"--state", "state",
 		)
 	})
@@ -387,7 +453,7 @@ func TestJourneysTemplatesReplace(t *testing.T) {
 			"--template-id", "x",
 			"--notification-id", "x",
 			"--notification.brand", "{id: id}",
-			"--notification.content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: content, font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}",
+			"--notification.content", "{elements: [{channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: content, elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}",
 			"--notification.name", "name",
 			"--notification.subscription", "{topic_id: topic_id}",
 			"--notification.tags", "[string]",
@@ -412,6 +478,21 @@ func TestJourneysTemplatesReplace(t *testing.T) {
 			"        bold: bold\n" +
 			"        color: color\n" +
 			"        content: content\n" +
+			"        elements:\n" +
+			"          - type: string\n" +
+			"            alt_text: alt_text\n" +
+			"            bold: true\n" +
+			"            color: color\n" +
+			"            content: content\n" +
+			"            disable_tracking: true\n" +
+			"            font_size: font_size\n" +
+			"            highlight: highlight\n" +
+			"            href: href\n" +
+			"            italic: true\n" +
+			"            src: src\n" +
+			"            strikethrough: true\n" +
+			"            underline: true\n" +
+			"            width: width\n" +
 			"        font_size: font_size\n" +
 			"        format: markdown\n" +
 			"        italic: italic\n" +
@@ -419,6 +500,13 @@ func TestJourneysTemplatesReplace(t *testing.T) {
 			"        locales:\n" +
 			"          foo:\n" +
 			"            content: content\n" +
+			"            elements:\n" +
+			"              - foo: bar\n" +
+			"            href: href\n" +
+			"            raw:\n" +
+			"              foo: bar\n" +
+			"            src: src\n" +
+			"            title: title\n" +
 			"        strikethrough: strikethrough\n" +
 			"        text_style: text\n" +
 			"        underline: underline\n" +

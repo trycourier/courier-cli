@@ -60,7 +60,7 @@ func TestProfilesUpdate(t *testing.T) {
 			"--api-key", "string",
 			"profiles", "update",
 			"--user-id", "user_id",
-			"--patch", "{op: replace, path: /email, value: jdoe@example.com}",
+			"--patch", "{op: replace, path: /email, from: from, value: jdoe@example.com}",
 		)
 	})
 
@@ -76,6 +76,7 @@ func TestProfilesUpdate(t *testing.T) {
 			"--user-id", "user_id",
 			"--patch.op", "replace",
 			"--patch.path", "/email",
+			"--patch.from", "from",
 			"--patch.value", "jdoe@example.com",
 		)
 	})
@@ -86,6 +87,7 @@ func TestProfilesUpdate(t *testing.T) {
 			"patch:\n" +
 			"  - op: replace\n" +
 			"    path: /email\n" +
+			"    from: from\n" +
 			"    value: jdoe@example.com\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,

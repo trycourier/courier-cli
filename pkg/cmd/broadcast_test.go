@@ -127,7 +127,7 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"--api-key", "string",
 			"broadcasts", "put-content",
 			"--broadcast-id", "broadcastId",
-			"--content", "{elements: [{channels: [string], loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}",
+			"--content", "{elements: [{channels: [string], loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}], version: '2022-01-01'}",
 			"--state", "DRAFT",
 		)
 	})
@@ -142,7 +142,7 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"--api-key", "string",
 			"broadcasts", "put-content",
 			"--broadcast-id", "broadcastId",
-			"--content.elements", "[{channels: [string], loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}]",
+			"--content.elements", "[{channels: [string], loop: loop, ref: ref, title: Spring Sale is here, type: meta}, {channels: [string], if: if, loop: loop, ref: ref, align: left, bold: bold, color: color, content: Hello! Check out our spring sale., elements: [{type: string, alt_text: alt_text, bold: true, color: color, content: content, disable_tracking: true, font_size: font_size, highlight: highlight, href: href, italic: true, src: src, strikethrough: true, underline: true, width: width}], font_size: font_size, format: markdown, italic: italic, line_height: line_height, locales: {foo: {content: content, elements: [{foo: bar}], href: href, raw: {foo: bar}, src: src, title: title}}, strikethrough: strikethrough, text_style: text, underline: underline, type: text}]",
 			"--content.version", "2022-01-01",
 			"--state", "DRAFT",
 		)
@@ -168,6 +168,21 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"      bold: bold\n" +
 			"      color: color\n" +
 			"      content: Hello! Check out our spring sale.\n" +
+			"      elements:\n" +
+			"        - type: string\n" +
+			"          alt_text: alt_text\n" +
+			"          bold: true\n" +
+			"          color: color\n" +
+			"          content: content\n" +
+			"          disable_tracking: true\n" +
+			"          font_size: font_size\n" +
+			"          highlight: highlight\n" +
+			"          href: href\n" +
+			"          italic: true\n" +
+			"          src: src\n" +
+			"          strikethrough: true\n" +
+			"          underline: true\n" +
+			"          width: width\n" +
 			"      font_size: font_size\n" +
 			"      format: markdown\n" +
 			"      italic: italic\n" +
@@ -175,6 +190,13 @@ func TestBroadcastsPutContent(t *testing.T) {
 			"      locales:\n" +
 			"        foo:\n" +
 			"          content: content\n" +
+			"          elements:\n" +
+			"            - foo: bar\n" +
+			"          href: href\n" +
+			"          raw:\n" +
+			"            foo: bar\n" +
+			"          src: src\n" +
+			"          title: title\n" +
 			"      strikethrough: strikethrough\n" +
 			"      text_style: text\n" +
 			"      underline: underline\n" +
