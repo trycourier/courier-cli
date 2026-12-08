@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.5.2](https://github.com/trycourier/courier-cli/compare/v6.5.1...v6.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **api:** accept full alignment on text elements ([#188](https://github.com/trycourier/courier-cli/issues/188)) ([896b84e](https://github.com/trycourier/courier-cli/commit/896b84eea1afdc73c3f55ab66914da4a1a422b2d))
+* **api:** match text element fields and list limits to what the API accepts ([#186](https://github.com/trycourier/courier-cli/issues/186)) ([b084d9a](https://github.com/trycourier/courier-cli/commit/b084d9ab7af000d07173f9e94a59b12ed89f708d))
+
 ## [6.5.1](https://github.com/trycourier/courier-cli/compare/v6.5.0...v6.5.1) (2026-12-07)
 
 
