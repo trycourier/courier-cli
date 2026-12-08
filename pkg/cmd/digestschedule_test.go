@@ -17,7 +17,7 @@ func TestDigestsSchedulesListInstances(t *testing.T) {
 			"digests:schedules", "list-instances",
 			"--schedule-id", "schedule_id",
 			"--cursor", "cursor",
-			"--limit", "100",
+			"--limit", "1",
 		)
 	})
 }

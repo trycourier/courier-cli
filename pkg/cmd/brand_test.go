@@ -253,6 +253,7 @@ func TestBrandsList(t *testing.T) {
 			"--api-key", "string",
 			"brands", "list",
 			"--cursor", "cursor",
+			"--limit", "1",
 		)
 	})
 }

@@ -94,6 +94,7 @@ var tenantsList = cli.Command{
 		&requestflag.Flag[*int64]{
 			Name:      "limit",
 			Usage:     "The number of tenants to return \n(defaults to 20, maximum value of 100)",
+			Default:   requestflag.Ptr[int64](20),
 			QueryPath: "limit",
 		},
 		&requestflag.Flag[*string]{

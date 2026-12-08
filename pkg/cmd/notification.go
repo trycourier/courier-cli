@@ -79,6 +79,12 @@ var notificationsList = cli.Command{
 			Usage:     "Filter to templates linked to this event map ID.",
 			QueryPath: "event_id",
 		},
+		&requestflag.Flag[int64]{
+			Name:      "limit",
+			Usage:     "The number of templates to return per page. Defaults to 25, with a maximum of 100.",
+			Default:   25,
+			QueryPath: "limit",
+		},
 		&requestflag.Flag[*bool]{
 			Name:      "notes",
 			Usage:     "Include template notes in the response. Only applies to legacy templates.",
