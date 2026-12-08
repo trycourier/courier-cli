@@ -16,7 +16,7 @@ import (
 
 var messagesRetrieve = cli.Command{
 	Name:    "retrieve",
-	Usage:   "Returns a sent message's status, recipient, event, and per-provider delivery\ndetail, with timestamps for enqueued, sent, delivered, opened, and clicked.",
+	Usage:   "Returns a sent message's status, recipient, event, and per-provider delivery\ndetail, with timestamps for enqueued, sent, delivered, opened, and clicked. A\nmessage held by `delay` returns 404 until it is sent. To stop one, pass the\n`requestId` the send returned to the cancel endpoint.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

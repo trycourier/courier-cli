@@ -86,6 +86,7 @@ var sendMessage = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "message.template",
+			Usage:      "The template to send: a workspace template's id or alias. To send a tenant's own version of a template, use `tenant/<template_id>` (the word `tenant` is literal) and set the tenant in `context.tenant_id`.",
 			InnerField: "template",
 		},
 		&requestflag.InnerFlag[map[string]any]{

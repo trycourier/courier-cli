@@ -91,7 +91,7 @@ func TestTenantsList(t *testing.T) {
 			"--api-key", "string",
 			"tenants", "list",
 			"--cursor", "cursor",
-			"--limit", "0",
+			"--limit", "1",
 			"--parent-tenant-id", "parent_tenant_id",
 		)
 	})
