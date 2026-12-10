@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.0](https://github.com/trycourier/courier-cli/compare/v6.5.2...v6.6.0) (2026-12-10)
+
+
+### Features
+
+* **api:** add background_color to Elemental text runs ([#189](https://github.com/trycourier/courier-cli/issues/189)) ([144c29a](https://github.com/trycourier/courier-cli/commit/144c29a9bec32ecceaa853443fb2ea933df9aad3))
+
 ## [6.5.2](https://github.com/trycourier/courier-cli/compare/v6.5.1...v6.5.2) (2026-12-08)
 
 
