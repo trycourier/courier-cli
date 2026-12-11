@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.1](https://github.com/trycourier/courier-cli/compare/v6.6.0...v6.6.1) (2026-12-11)
+
+
+### Documentation
+
+* **api:** describe Handlebars variables by content scope on Elemental fields ([#191](https://github.com/trycourier/courier-cli/issues/191)) ([60896cc](https://github.com/trycourier/courier-cli/commit/60896ccc539e8802897f8bdfa400f893ca8461cc))
+
 ## [6.6.0](https://github.com/trycourier/courier-cli/compare/v6.5.2...v6.6.0) (2026-12-10)
 
 
