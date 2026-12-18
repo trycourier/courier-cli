@@ -17,7 +17,7 @@ npm install -g @trycourier/cli
 ```sh
 export COURIER_API_KEY=your_api_key
 
-courier send message --message.to.email "user@example.com" --message.template "my-template"
+courier send message --message.to '{"email": "user@example.com"}' --message.template "my-template"
 courier messages list
 courier profiles retrieve --user-id "user-123"
 ```
@@ -26,7 +26,7 @@ For details about specific commands, use `courier --help`.
 
 ## How it works
 
-This package downloads the platform-specific Courier CLI binary from [GitHub Releases](https://github.com/trycourier/courier-cli/releases) during `npm install`. No Node.js runtime dependency at execution time.
+This package downloads the platform-specific Courier CLI binary from [GitHub Releases](https://github.com/trycourier/courier-cli/releases) during `npm install`. The `courier` command is a small Node.js launcher that runs that binary, so Node.js must stay installed. To run the CLI without Node.js, download the binary from [GitHub Releases](https://github.com/trycourier/courier-cli/releases) instead.
 
 ## Documentation
 

@@ -8,15 +8,17 @@ The Courier CLI sends notifications, inspects delivery, and manages Courier reso
 npm install -g @trycourier/cli
 ```
 
-This downloads a platform-specific native binary in a postinstall step — no Node.js runtime is needed afterwards.
+This downloads a platform-specific native binary in a postinstall step. The `courier` command npm puts on your `PATH` is a small Node.js launcher for that binary, so Node.js must stay installed to run it. To run without Node.js, download the binary for your platform from [GitHub Releases](https://github.com/trycourier/courier-cli/releases) instead.
 
-With Go instead (requires Go 1.22+):
+With Go instead (requires Go 1.25+), build it from a clone:
 
 ```bash
-go install 'github.com/trycourier/courier-cli/v3/cmd/courier@latest'
+git clone https://github.com/trycourier/courier-cli.git
+cd courier-cli
+go install ./cmd/courier
 ```
 
-That puts the binary in `$(go env GOPATH)/bin`, which needs to be on your `PATH`.
+That puts the binary in `$(go env GOPATH)/bin`, which needs to be on your `PATH`. A remote `go install github.com/trycourier/courier-cli/v6/cmd/courier@latest` doesn't work, because this module's `go.mod` points the Go SDK at the copy in `gosdk/` with a `replace` directive.
 
 ## Quick Start
 
