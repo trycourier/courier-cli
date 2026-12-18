@@ -13,16 +13,15 @@ export COURIER_API_KEY=your_api_key
 
 ```sh
 courier send message \
-  --message.to.user_id "user_123" \
+  --message.to '{"user_id": "user_123"}' \
   --message.template "TEMPLATE_ID" \
   --message.data '{"order_id": "456"}' \
-  --message.routing.method "single" \
-  --message.routing.channels '["email", "sms"]'
+  --message.routing '{"method": "single", "channels": ["email", "sms"]}'
 ```
 
 ## Key rules
 
-- Use `--message.routing.method "single"` (fallback chain) unless the user explicitly asks for parallel delivery (`"all"`).
+- Use `"method": "single"` in `--message.routing` (fallback chain) unless the user explicitly asks for parallel delivery (`"all"`).
 - Use `courier profiles create` for partial profile updates (it merges). Use `courier profiles replace` only when fully replacing all profile data.
 - Test and production use different API keys from the same workspace. Always confirm which environment with `--debug`.
 - Bulk sends are a 3-step flow: `courier bulk create-job` → `courier bulk add-users` → `courier bulk run-job`.
@@ -37,7 +36,7 @@ courier messages list --recipient "user_123" # check delivery status
 courier profiles create "user_123" --profile '{"email":"a@b.com"}'
 courier profiles replace "user_123" --profile '{"email":"a@b.com"}'
 courier bulk create-job --message '{...}'    # start bulk send
-courier bulk add-users JOB_ID --users '[...]'
+courier bulk add-users JOB_ID --user '{...}'  # repeat --user per user
 courier bulk run-job JOB_ID
 ```
 
