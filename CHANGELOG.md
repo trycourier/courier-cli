@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.6.3](https://github.com/trycourier/courier-cli/compare/v6.6.2...v6.6.3) (2026-12-18)
+
+
+### Documentation
+
+* **api:** list GPT-6.3 Astra in JourneyAINode model ids [C-23640] ([#195](https://github.com/trycourier/courier-cli/issues/195)) ([87de683](https://github.com/trycourier/courier-cli/commit/87de68344111f07063d1f7649bd1225c850c93f4))
+* fix Go install path, CLI flag examples, and Node requirement ([#197](https://github.com/trycourier/courier-cli/issues/197)) ([2a5a494](https://github.com/trycourier/courier-cli/commit/2a5a494450572c187bd87025e10294e7673bfec1))
+
 ## [6.6.2](https://github.com/trycourier/courier-cli/compare/v6.6.1...v6.6.2) (2026-12-15)
 
 
