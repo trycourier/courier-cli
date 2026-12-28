@@ -55,7 +55,7 @@ var providersCreate = cli.Command{
 
 var providersRetrieve = cli.Command{
 	Name:    "retrieve",
-	Usage:   "Returns one configured provider by id, including its channel, provider key,\nalias, title, and current settings.",
+	Usage:   "Returns one configured provider by id, including its channel, provider key,\nalias, and current settings.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -136,7 +136,7 @@ var providersDelete = cli.Command{
 
 var providersPatch = requestflag.WithInnerFlags(cli.Command{
 	Name:    "patch",
-	Usage:   "Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps\nevery field the operations don't touch. Paths address the provider as it is\nreturned: /title, /alias and /settings/<key>. The operations apply in order, and\nif one fails, nothing is saved.",
+	Usage:   "Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps\nevery field the operations don't touch. Paths address the provider as it is\nreturned: /alias and /settings/<key>. The operations apply in order, and if one\nfails, nothing is saved.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -146,7 +146,7 @@ var providersPatch = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "patch",
-			Usage:    "Operations to apply, in order. Paths address the provider as it is returned: `/title`, `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys, including nested paths such as `/settings/rate_limit/rate`. If any operation fails, for example a `test`, nothing is saved and the request returns a 400. The result can't change `provider`, remove `title`, or add other top-level fields. Removing `/alias` clears it.",
+			Usage:    "Operations to apply, in order. Paths address the provider as it is returned: `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys, including nested paths such as `/settings/rate_limit/rate`. If any operation fails, for example a `test`, nothing is saved and the request returns a 400. The result can't change `provider` or add other top-level fields. Removing `/alias` clears it.",
 			Required: true,
 			BodyPath: "patch",
 		},

@@ -17,9 +17,9 @@ func TestProvidersCreate(t *testing.T) {
 			"--api-key", "string",
 			"providers", "create",
 			"--provider", "sendgrid",
-			"--alias", "alias",
+			"--alias", "sendgrid-marketing",
 			"--settings", "{api_key: bar}",
-			"--title", "Production SendGrid",
+			"--title", "title",
 			"--idempotency-key", "order-ORD-456-user-123",
 			"--x-idempotency-expiration", "604800",
 		)
@@ -29,10 +29,10 @@ func TestProvidersCreate(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
 			"provider: sendgrid\n" +
-			"alias: alias\n" +
+			"alias: sendgrid-marketing\n" +
 			"settings:\n" +
 			"  api_key: bar\n" +
-			"title: Production SendGrid\n")
+			"title: title\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",
@@ -64,9 +64,9 @@ func TestProvidersUpdate(t *testing.T) {
 			"providers", "update",
 			"--id", "id",
 			"--provider", "sendgrid",
-			"--alias", "alias",
+			"--alias", "sendgrid-marketing",
 			"--settings", "{api_key: bar}",
-			"--title", "Production SendGrid",
+			"--title", "title",
 		)
 	})
 
@@ -74,10 +74,10 @@ func TestProvidersUpdate(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
 			"provider: sendgrid\n" +
-			"alias: alias\n" +
+			"alias: sendgrid-marketing\n" +
 			"settings:\n" +
 			"  api_key: bar\n" +
-			"title: Production SendGrid\n")
+			"title: title\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",
@@ -119,7 +119,7 @@ func TestProvidersPatch(t *testing.T) {
 			"--api-key", "string",
 			"providers", "patch",
 			"--id", "id",
-			"--patch", "{op: replace, path: /title, from: from, value: Production SendGrid}",
+			"--patch", "{op: replace, path: /alias, from: from, value: sendgrid-marketing}",
 			"--patch", "{op: replace, path: /settings/api_key, from: from, value: SG.xxxxxxxx}",
 		)
 	})
@@ -135,9 +135,9 @@ func TestProvidersPatch(t *testing.T) {
 			"providers", "patch",
 			"--id", "id",
 			"--patch.op", "replace",
-			"--patch.path", "/title",
+			"--patch.path", "/alias",
 			"--patch.from", "from",
-			"--patch.value", "Production SendGrid",
+			"--patch.value", "sendgrid-marketing",
 			"--patch.op", "replace",
 			"--patch.path", "/settings/api_key",
 			"--patch.from", "from",
@@ -150,9 +150,9 @@ func TestProvidersPatch(t *testing.T) {
 		pipeData := []byte("" +
 			"patch:\n" +
 			"  - op: replace\n" +
-			"    path: /title\n" +
+			"    path: /alias\n" +
 			"    from: from\n" +
-			"    value: Production SendGrid\n" +
+			"    value: sendgrid-marketing\n" +
 			"  - op: replace\n" +
 			"    path: /settings/api_key\n" +
 			"    from: from\n" +
