@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.4](https://github.com/trycourier/courier-cli/compare/v6.6.3...v6.6.4) (2026-12-28)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#198](https://github.com/trycourier/courier-cli/issues/198)) ([640f135](https://github.com/trycourier/courier-cli/commit/640f13595a20ee2e05f777c0167b19b8988e4b4c))
+
 ## [6.6.3](https://github.com/trycourier/courier-cli/compare/v6.6.2...v6.6.3) (2026-12-18)
 
 
