@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.5](https://github.com/trycourier/courier-cli/compare/v6.6.4...v6.6.5) (2026-12-28)
+
+
+### Documentation
+
+* **api:** remove the provider title from the API reference ([#200](https://github.com/trycourier/courier-cli/issues/200)) ([9d7d70f](https://github.com/trycourier/courier-cli/commit/9d7d70fffba1d54e150de599efe41b4655b2a11a))
+
 ## [6.6.4](https://github.com/trycourier/courier-cli/compare/v6.6.3...v6.6.4) (2026-12-28)
 
 
